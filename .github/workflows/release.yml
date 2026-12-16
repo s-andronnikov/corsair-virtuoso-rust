@@ -42,7 +42,7 @@ jobs:
         run: |
           name="virtuoso-${GITHUB_REF_NAME}-ubuntu-26.04-x86_64"
           mkdir -p "dist/${name}"
-          cp target/release/virtuoso LICENSE README.md "dist/${name}/"
+          cp target/release/virtuoso LICENSE README.md packaging/install.sh "dist/${name}/"
           echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", TAG+="uaccess"' \
             > "dist/${name}/71-corsair-virtuoso.rules"
           tar -C dist -czf "dist/${name}.tar.gz" "${name}"
