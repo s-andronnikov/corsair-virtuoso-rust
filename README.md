@@ -38,6 +38,13 @@ leaves software mode).
 Asks for sudo to install packages and a udev rule (`/etc/udev/rules.d/71-corsair-virtuoso.rules`).
 Requires the `ubuntu-appindicators` GNOME extension (default on Ubuntu).
 
+## Prebuilt release
+
+Tagging `vX.Y.Z` (matching `Cargo.toml`) builds on Ubuntu 26.04 x86_64 and publishes a GitHub
+release with `virtuoso-vX.Y.Z-ubuntu-26.04-x86_64.tar.gz` (+ `.sha256`). Runtime packages:
+`libgtk-3-0 libayatana-appindicator3-1 libhidapi-hidraw0 alsa-utils libnotify-bin wireplumber pipewire-bin`;
+copy the bundled `71-corsair-virtuoso.rules` to `/etc/udev/rules.d/`.
+
 ## Usage
 
 ```bash
