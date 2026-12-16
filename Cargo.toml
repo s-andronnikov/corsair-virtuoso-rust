@@ -2,6 +2,7 @@
 name = "virtuoso"
 version = "0.1.1"
 edition = "2024"
+rust-version = "1.89"
 description = "Tray app and settings for the Corsair Virtuoso Wireless headset family"
 license = "MIT"
 

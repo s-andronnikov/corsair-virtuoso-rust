@@ -116,7 +116,29 @@ fn probe() -> anyhow::Result<()> {
 const SIGINT: i32 = 2;
 const SIGTERM: i32 = 15;
 
+// The lock is released by the kernel on any exit, SIGKILL included, so it can never go stale.
+fn acquire_instance_lock() -> anyhow::Result<Option<std::fs::File>> {
+    let dir = std::env::var_os("XDG_RUNTIME_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(config::config_dir);
+    std::fs::create_dir_all(&dir)?;
+    let file = std::fs::OpenOptions::new()
+        .create(true)
+        .truncate(false)
+        .write(true)
+        .open(dir.join("virtuoso.lock"))?;
+    match file.try_lock() {
+        Ok(()) => Ok(Some(file)),
+        Err(std::fs::TryLockError::WouldBlock) => Ok(None),
+        Err(std::fs::TryLockError::Error(e)) => Err(e.into()),
+    }
+}
+
 fn run(open_settings: bool) -> anyhow::Result<()> {
+    let Some(_lock) = acquire_instance_lock()? else {
+        eprintln!("virtuoso is already running");
+        return Ok(());
+    };
     gtk::init()?;
     let cfg = config::Config::load();
     let (cmd_tx, cmd_rx) = mpsc::channel();

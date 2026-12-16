@@ -41,9 +41,9 @@ Requires the `ubuntu-appindicators` GNOME extension (default on Ubuntu).
 ## Prebuilt release
 
 Tagging `vX.Y.Z` (matching `Cargo.toml`) builds on Ubuntu 26.04 x86_64 and publishes a GitHub
-release with `virtuoso-vX.Y.Z-ubuntu-26.04-x86_64.tar.gz` (+ `.sha256`). Runtime packages:
-`libgtk-3-0 libayatana-appindicator3-1 libhidapi-hidraw0 alsa-utils libnotify-bin wireplumber pipewire-bin`;
-copy the bundled `71-corsair-virtuoso.rules` to `/etc/udev/rules.d/`.
+release with `virtuoso-vX.Y.Z-ubuntu-26.04-x86_64.tar.gz` (+ `.sha256`). Unpack and run the
+bundled `./install.sh`: it installs runtime packages and the udev rule (sudo), puts the binary in
+`~/.local/bin/virtuoso` and creates `~/.config/autostart/virtuoso.desktop`.
 
 ## Usage
 
@@ -55,6 +55,8 @@ virtuoso sleep 10         # auto power-off in minutes, 0 = never
 virtuoso led ff8800       # logo colour for a few seconds, then back to firmware control
 virtuoso probe            # dump every readable HID property (read-only)
 ```
+
+Only one instance runs at a time (lock file `$XDG_RUNTIME_DIR/virtuoso.lock`, released by the kernel on any exit); a second launch prints a message and exits.
 
 Config: `~/.config/virtuoso/config.toml`.
 
